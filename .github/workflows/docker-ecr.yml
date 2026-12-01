@@ -51,6 +51,10 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: GitHubActionsDebug
+          retry-max-attempts: 1
+          action-timeout-s: 30
+          mask-aws-account-id: false
 
       - name: Login to Amazon ECR
         id: login-ecr
